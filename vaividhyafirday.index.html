@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>વૈવિધ્ય - ડિજિટલ ગુજરાતી મેગેઝિન અને સાહિત્ય</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Noto Sans Gujarati & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #C62828;
+      --primary-dark: #8E0000;
+      --primary-soft: #FFEBEE;
+      --accent: #00897B;
+      --bg: #F4F6F8;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+    }
+
+    body.theme-blue {
+      --primary: #1565C0;
+      --primary-dark: #0D47A1;
+      --primary-soft: #E3F2FD;
+      --accent: #0288D1;
+    }
+
+    body.theme-green {
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --primary-soft: #E8F5E9;
+      --accent: #00897B;
+    }
+
+    body.theme-gold {
+      --primary: #EF6C00;
+      --primary-dark: #E65100;
+      --primary-soft: #FFF3E0;
+      --accent: #D84315;
+    }
+
+    body.theme-dark {
+      --primary: #EF5350;
+      --primary-dark: #C62828;
+      --primary-soft: #2D1B1E;
+      --accent: #26A69A;
+      --bg: #111827;
+      --card: #1F2937;
+      --text: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --border: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .app-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .text-primary { color: var(--primary); }
+    .bg-primary-soft { background-color: var(--primary-soft); }
+    .text-accent { color: var(--accent); }
+    .border-app { border-color: var(--border); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.22s ease-out forwards; }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    .badge-pulse { animation: pulseBadge 2s infinite; }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Toast Message Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ================= MAIN TOP HEADER ================= -->
+  <header id="main-header" class="sticky top-0 z-30 app-card rounded-none border-x-0 border-t-0 px-3.5 py-2.5 flex items-center justify-between">
+    <!-- 5-Tap Secret Admin Trigger on Brand -->
+    <div id="brand-tap-target" class="flex items-center gap-2.5 cursor-pointer select-none">
+      <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center font-extrabold text-lg shadow-sm">
+        વૈ
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-xl font-extrabold tracking-tight leading-none text-primary">વૈવિધ્ય</h1>
+          <span id="cloud-sync-dot" title="Firebase Sync Status" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <span class="text-[10px] font-medium opacity-75">ડિજિટલ મેગેઝિન & સાહિત્ય</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <!-- User Coin Pill -->
+      <button onclick="openStreakModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs border border-amber-500/30">
+        <i class="fa-solid fa-coins text-amber-500"></i>
+        <span id="header-coin-count">12</span>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button onclick="openModal('modal-theme')" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-500/10 transition" aria-label="થીમ બદલો">
+        <i class="fa-solid fa-palette text-base"></i>
+      </button>
+
+      <!-- Notification Bell -->
+      <button onclick="openNotificationModal()" class="relative w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-500/10 transition" aria-label="સૂચનાઓ">
+        <i class="fa-regular fa-bell text-lg"></i>
+        <span id="notif-badge" class="hidden absolute top-1 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center badge-pulse">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= SUB-VIEW HEADER (Back Navigation) ================= -->
+  <header id="sub-header" class="hidden sticky top-0 z-30 app-card rounded-none border-x-0 border-t-0 px-3 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 overflow-hidden">
+      <button onclick="goBack()" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-500/10 shrink-0">
+        <i class="fa-solid fa-arrow-left text-lg"></i>
+      </button>
+      <h2 id="sub-header-title" class="font-bold text-base truncate">વૈવિધ્ય</h2>
+    </div>
+    <div id="sub-header-actions" class="flex items-center gap-1.5 shrink-0"></div>
+  </header>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="max-w-2xl mx-auto px-3.5 pt-3 space-y-4">
+
+    <!-- ==================== TAB 1: HOME (હોમ) ==================== -->
+    <section id="view-home" class="space-y-4 animate-slide-up">
+
+      <!-- Daily Reading Streak & Coin Bar -->
+      <div onclick="openStreakModal()" class="app-card p-3 flex items-center justify-between cursor-pointer bg-gradient-to-r from-amber-500/10 via-transparent to-transparent">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-600 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold">દૈનિક વાંચન સ્ટ્રીક: <span id="home-streak-days" class="text-primary">0</span> દિવસ</p>
+            <p class="text-[11px] opacity-75">બીજાની રચના વાંચો: +1 Coin/દિવસ • 7 દિવસ = +5 • 21 દિવસ = +20</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+      </div>
+
+      <!-- Challenge Winner Spotlight Card -->
+      <div id="home-winner-card" class="app-card p-4 relative overflow-hidden border-amber-400/50 bg-gradient-to-br from-amber-500/15 via-rose-500/5 to-transparent">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-white shadow-sm">
+              <i class="fa-solid fa-trophy"></i> રિડીંગ ચેલેન્જ વિજેતા
+            </span>
+            <h3 id="winner-author-name" class="text-base font-extrabold pt-1 flex items-center gap-1.5">
+              Umesh Chavda <i class="fa-solid fa-circle-check text-sky-500 text-xs"></i>
+            </h3>
+            <p class="text-xs opacity-85">
+              વિજેતા રચના: <span id="winner-story-title" class="font-bold text-primary">"અનોખું બંધન"</span>
+            </p>
+            <p class="text-[11px] opacity-70">
+              વિષય: <span id="winner-challenge-topic">સંબંધોની અનોખી સફર</span>
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center text-2xl shrink-0">
+            🏆
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Magazine Issue Quick Highlight -->
+      <div id="home-latest-issue-card" class="app-card p-3.5 flex items-center gap-3.5 cursor-pointer hover:border-red-400 transition">
+        <img id="home-issue-cover" src="https://placehold.co/160x220/C62828/FFFFFF?text=%E0%AA%85%E0%AA%82%E0%AA%95+%E0%AB%A7%E0%AB%A8" alt="Latest Issue" class="w-16 h-22 rounded-xl object-cover shadow-sm shrink-0" />
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary text-[10px] font-extrabold">નવો મેગેઝિન અંક</span>
+            <span id="home-issue-date" class="text-[10px] opacity-70">ડિસેમ્બર 2026</span>
+          </div>
+          <h3 id="home-issue-title" class="font-extrabold text-sm truncate">વૈવિધ્ય - અંક ૧૨ (વિશેષાંક)</h3>
+          <p id="home-issue-desc" class="text-xs opacity-75 line-clamp-2">નવા અંકની પસંદગીની કવિતાઓ, વાર્તાઓ અને વિશેષ લેખો વાંચો.</p>
+          <span class="inline-block text-xs font-bold text-primary pt-0.5">અંક વાંચો <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+        </div>
+      </div>
+
+      <!-- Sponsor / Book Ad Banner (Admin Controlled) -->
+      <div id="home-sponsor-ad" class="hidden app-card p-3 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-gray-500/15 opacity-75 font-semibold">પ્રાયોજિત જાહેરાત</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+        </div>
+        <a id="sponsor-ad-link" href="#" target="_blank" rel="noopener" class="block">
+          <img id="sponsor-ad-img" src="" alt="જાહેરાત" class="w-full h-28 object-cover rounded-xl mb-1.5" onerror="this.src='https://placehold.co/600x160/C62828/FFFFFF?text=Vaividhya+Sponsor'" />
+          <p id="sponsor-ad-title" class="text-xs font-bold truncate"></p>
+        </a>
+      </div>
+
+      <!-- Featured & Trending Rachanao -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold">લોકપ્રિય રચનાઓ</h3>
+          <button onclick="switchMainView('rachanao')" class="text-xs font-bold text-primary">બધી જુઓ</button>
+        </div>
+        <div id="home-popular-grid" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold">નવીનતમ રચનાઓ</h3>
+          <button onclick="openWriteModal()" class="text-xs font-bold text-accent">+ નવી લખો</button>
+        </div>
+        <div id="home-latest-grid" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: MAGAZINE ISSUES (મેગેઝિન અંકો) ==================== -->
+    <section id="view-magazine" class="hidden space-y-4 animate-slide-up">
+      <div class="app-card p-4 flex items-center justify-between bg-gradient-to-r from-red-500/10 to-transparent">
+        <div>
+          <h2 class="text-lg font-extrabold">વૈવિધ્ય મેગેઝિન અંકો</h2>
+          <p class="text-xs opacity-75">તમામ પ્રકાશિત માસિક અને વિશેષ અંકો</p>
+        </div>
+        <span id="magazine-total-badge" class="px-3 py-1 rounded-full btn-primary text-xs font-bold">0 અંક</span>
+      </div>
+
+      <div id="magazine-issues-grid" class="grid grid-cols-2 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: MAGAZINE ISSUE READER ==================== -->
+    <section id="view-issue-reader" class="hidden space-y-4 pb-16 animate-slide-up">
+      <div class="app-card p-4 space-y-3">
+        <div class="flex gap-4">
+          <img id="issue-detail-cover" src="" alt="Issue Cover" class="w-24 h-34 rounded-xl object-cover shadow-md shrink-0" />
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <span id="issue-detail-number" class="inline-block px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-xs font-extrabold">અંક ૧૨</span>
+            <h2 id="issue-detail-title" class="text-lg font-extrabold leading-snug">વૈવિધ્ય વિશેષાંક</h2>
+            <p id="issue-detail-date" class="text-xs opacity-70"><i class="fa-regular fa-calendar mr-1"></i> ડિસેમ્બર 2026</p>
+            <a id="issue-detail-pdf-btn" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 mt-1 px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold">
+              <i class="fa-solid fa-file-pdf"></i> PDF / Flipbook ખોલો
+            </a>
+          </div>
+        </div>
+        <p id="issue-detail-editorial" class="text-xs leading-relaxed opacity-85 border-t border-app pt-3"></p>
+      </div>
+
+      <!-- Full Readable Articles/Content Inside This Issue -->
+      <div id="issue-detail-articles" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RACHANAO (કવિતા / વાર્તા / નવલકથા) ==================== -->
+    <section id="view-rachanao" class="hidden space-y-3.5 animate-slide-up">
+      <!-- Search & Write Bar -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+          <input id="rachana-search-input" oninput="renderRachanaoList()" type="text" placeholder="રચના, લેખક કે ટેગ શોધો..." class="w-full pl-9 pr-3 py-2.5 rounded-xl app-card text-xs focus:outline-none" />
+        </div>
+        <button onclick="openWriteModal()" class="px-3.5 py-2.5 rounded-xl btn-primary text-xs font-bold shrink-0">
+          <i class="fa-solid fa-pen-nib mr-1"></i> લખો
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold btn-primary whitespace-nowrap">બધું</button>
+        <button onclick="setCategoryFilter('કવિતા')" data-cat="કવિતા" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold app-card whitespace-nowrap">કવિતા</button>
+        <button onclick="setCategoryFilter('વાર્તા')" data-cat="વાર્તા" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold app-card whitespace-nowrap">વાર્તા</button>
+        <button onclick="setCategoryFilter('નવલકથા')" data-cat="નવલકથા" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold app-card whitespace-nowrap">નવલકથા</button>
+      </div>
+
+      <div id="rachanao-all-grid" class="grid grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: RACHANA DETAIL PAGE ==================== -->
+    <section id="view-detail" class="hidden space-y-3.5 pb-24 animate-slide-up">
+      <!-- Cover & Metadata Card -->
+      <div class="app-card p-4 space-y-4">
+        <div class="flex gap-4">
+          <div class="w-24 h-36 rounded-xl overflow-hidden shadow-md shrink-0 bg-gray-200 relative">
+            <img id="detail-cover" src="" alt="Cover" class="w-full h-full object-cover" />
+            <span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full btn-primary text-[10px] font-bold flex items-center justify-center shadow">વૈ</span>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <h2 id="detail-title" class="text-lg font-extrabold leading-snug">અનોખું બંધન</h2>
+            
+            <div onclick="openAuthorProfileFromDetail()" class="flex items-center gap-2 cursor-pointer group">
+              <img id="detail-author-avatar" src="" alt="Author" class="w-7 h-7 rounded-full object-cover border border-app" />
+              <span id="detail-author-name" class="text-sm font-semibold group-hover:text-primary transition truncate">Umesh Chavda</span>
+              <i id="detail-author-verified" class="fa-solid fa-circle-check text-sky-500 text-xs"></i>
+            </div>
+
+            <div>
+              <span id="detail-category" class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold border border-app opacity-85">નવલકથા</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Stats Row -->
+        <div class="grid grid-cols-3 divide-x border-app pt-2 text-center">
+          <div class="px-1">
+            <div class="font-extrabold text-sm flex items-center justify-center gap-1">
+              <i class="fa-solid fa-star text-amber-400"></i>
+              <span id="detail-rating">4.8</span>
+            </div>
+            <p class="text-[11px] opacity-70 mt-0.5">(<span id="detail-rating-count">194</span>)</p>
+          </div>
+          <div class="px-1">
+            <div id="detail-read-time" class="font-extrabold text-sm">2 hrs 1 min</div>
+            <p class="text-[11px] opacity-70 mt-0.5">વાંચન સમય</p>
+          </div>
+          <div class="px-1">
+            <div id="detail-views" class="font-extrabold text-sm">5.1K</div>
+            <p class="text-[11px] opacity-70 mt-0.5">વખત વંચાયું.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & Hashtags -->
+      <div class="app-card p-4 space-y-3">
+        <h3 class="font-extrabold text-base">સારાંશ</h3>
+        <p id="detail-summary" class="text-sm leading-relaxed opacity-90"></p>
+        <button id="detail-summary-toggle" onclick="toggleSummaryExpand()" class="text-xs font-bold text-accent">વધુ જુઓ</button>
+        <div id="detail-tags" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- Encourage / Gift Coins & Rating Card -->
+      <div class="app-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-500 text-lg"><i class="fa-solid fa-trophy"></i></span>
+            <h3 class="font-extrabold text-sm">રચનાને પ્રોત્સાહન આપો</h3>
+          </div>
+          <span class="text-xs font-bold text-amber-600 bg-amber-500/10 px-2.5 py-0.5 rounded-full">
+            કુલ પ્રોત્સાહન: <span id="detail-total-gifts">24</span> 🪙
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="sendCoinGift(1)" class="p-2.5 rounded-xl border border-app hover:border-amber-500 flex flex-col items-center gap-1 transition">
+            <span class="text-xl">🌷</span>
+            <span class="text-xs font-bold">ગુલાબ</span>
+            <span class="text-[11px] font-extrabold text-amber-600">1 Coin</span>
+          </button>
+          <button onclick="sendCoinGift(5)" class="p-2.5 rounded-xl border border-app hover:border-amber-500 flex flex-col items-center gap-1 transition">
+            <span class="text-xl">🏅</span>
+            <span class="text-xs font-bold">શ્રેષ્ઠ કૃતિ</span>
+            <span class="text-[11px] font-extrabold text-amber-600">5 Coins</span>
+          </button>
+          <button onclick="sendCoinGift(10)" class="p-2.5 rounded-xl border border-app hover:border-amber-500 flex flex-col items-center gap-1 transition">
+            <span class="text-xl">👑</span>
+            <span class="text-xs font-bold">સુવર્ણ તાજ</span>
+            <span class="text-[11px] font-extrabold text-amber-600">10 Coins</span>
+          </button>
+        </div>
+
+        <!-- 1-5 Star Rating -->
+        <div class="pt-2 border-t border-app flex items-center justify-between">
+          <span class="text-xs font-bold">તમારું રેટિંગ આપો:</span>
+          <div id="star-rating-buttons" class="flex items-center gap-1.5 text-lg text-gray-300">
+            <button onclick="rateWork(1)" class="hover:text-amber-400 transition"><i class="fa-solid fa-star"></i></button>
+            <button onclick="rateWork(2)" class="hover:text-amber-400 transition"><i class="fa-solid fa-star"></i></button>
+            <button onclick="rateWork(3)" class="hover:text-amber-400 transition"><i class="fa-solid fa-star"></i></button>
+            <button onclick="rateWork(4)" class="hover:text-amber-400 transition"><i class="fa-solid fa-star"></i></button>
+            <button onclick="rateWork(5)" class="hover:text-amber-400 transition"><i class="fa-solid fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parts / Chapters List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-extrabold text-base">ભાગ (<span id="detail-parts-count">0</span>)</h3>
+          <span class="text-[11px] opacity-75">પ્રથમ ભાગ ફ્રી • આગળના ભાગ માટે 1 Coin</span>
+        </div>
+        <div id="detail-parts-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div class="fixed bottom-0 left-0 right-0 z-30 app-card rounded-none border-x-0 border-b-0 px-4 py-2.5 shadow-lg">
+        <div class="max-w-2xl mx-auto">
+          <p id="sticky-current-part-label" class="text-xs font-bold mb-1.5 truncate">અનોખું બંધન ભાગ ૧</p>
+          <div class="flex items-center gap-2.5">
+            <button onclick="openChapterReader(0)" class="flex-1 py-2.5 px-4 rounded-xl btn-primary font-bold text-sm shadow-sm">
+              વાંચન જારી રાખો
+            </button>
+            <button onclick="openModal('modal-add-chapter')" class="py-2.5 px-4 rounded-xl border border-app font-bold text-sm text-accent hover:bg-gray-500/5">
+              ભાગ ઉમેરો
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: CHAPTER READER ==================== -->
+    <section id="view-reader" class="hidden space-y-4 pb-20 animate-slide-up">
+      <div class="app-card p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-app pb-3">
+          <div>
+            <span id="reader-work-title" class="text-xs font-bold text-primary">અનોખું બંધન</span>
+            <h2 id="reader-part-title" class="text-lg font-extrabold">૧. અનોખું બંધન ભાગ ૧</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeReaderFont(-1)" class="w-8 h-8 rounded-lg border border-app text-xs font-bold">A-</button>
+            <button onclick="changeReaderFont(1)" class="w-8 h-8 rounded-lg border border-app text-xs font-bold">A+</button>
+          </div>
+        </div>
+
+        <div id="reader-reward-banner" class="hidden p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="reader-reward-text"></span>
+        </div>
+
+        <div id="reader-content" class="text-base leading-8 whitespace-pre-line font-normal"></div>
+
+        <div class="pt-4 border-t border-app flex items-center justify-between gap-3">
+          <button id="btn-prev-part" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl border border-app text-xs font-bold disabled:opacity-40">
+            <i class="fa-solid fa-chevron-left mr-1"></i> પાછળનો ભાગ
+          </button>
+          <button id="btn-next-part" onclick="navigateChapter(1)" class="flex-1 py-2.5 px-4 rounded-xl btn-primary text-xs font-bold">
+            આગળનો ભાગ (1 Coin) <i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: READING CHALLENGES (ચેલેન્જ) ==================== -->
+    <section id="view-challenges" class="hidden space-y-4 animate-slide-up">
+      <div class="app-card p-4 space-y-1.5 bg-gradient-to-r from-rose-500/10 to-amber-500/10">
+        <h2 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-flag-checkered text-primary"></i> રિડીંગ અને લેખન ચેલેન્જ
+        </h2>
+        <p class="text-xs opacity-80">આપેલા વિષય અને નિર્ધારિત દિવસોમાં તમારી રચના લખો. વિજેતાનું નામ Home Page પર ચમકશે!</p>
+      </div>
+
+      <div id="challenges-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: AUTHORS & PROFILE (લેખકો & પ્રોફાઇલ) ==================== -->
+    <section id="view-profile" class="hidden space-y-3.5 animate-slide-up">
+      
+      <!-- Horizontal Author Switcher Pills -->
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold opacity-75 px-1">લેખક પ્રોફાઇલ પસંદ કરો:</p>
+        <div id="authors-directory-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Author Profile Header Card -->
+      <div class="app-card p-4 space-y-3">
+        <div class="flex items-center gap-3.5">
+          <img id="profile-avatar" src="" alt="Author" class="w-16 h-16 rounded-full object-cover border-2 border-primary shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h2 id="profile-name" class="text-lg font-extrabold truncate">Umesh Chavda</h2>
+              <i id="profile-verified-icon" class="fa-solid fa-circle-check text-sky-500 text-sm"></i>
+            </div>
+            <p id="profile-bio" class="text-xs opacity-75 line-clamp-2 mt-0.5"></p>
+            <div class="flex items-center gap-3 mt-2 text-xs font-bold">
+              <span><span id="profile-works-count" class="text-primary">0</span> રચનાઓ</span>
+              <span>•</span>
+              <span><span id="profile-total-reads" class="text-primary">0</span> વાંચન</span>
+              <span>•</span>
+              <span class="text-amber-600"><span id="profile-coins">0</span> 🪙</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Action Rows -->
+      <div class="app-card divide-y border-app overflow-hidden">
+        <button onclick="switchMainView('challenges')" class="w-full p-3.5 flex items-center justify-between hover:bg-gray-500/5 transition text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center">
+              <i class="fa-solid fa-flag"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold">રિડીંગ ચેલેન્જ</p>
+              <p class="text-[11px] opacity-70">સક્રિય વિષયો પર રચના લખો અને વિજેતા બનો</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+        </button>
+
+        <button onclick="shareAppLink()" class="w-full p-3.5 flex items-center justify-between hover:bg-gray-500/5 transition text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold">મિત્રો સાથે એપ્લિકેશન શેર કરી ફ્રી સિક્કા મેળવો</p>
+              <p class="text-[11px] opacity-70">વૈવિધ્ય મેગેઝિનની લિંક કોપી કરો</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+        </button>
+      </div>
+
+      <!-- Profile Tabs: રચનાઓ | પોસ્ટ -->
+      <div class="app-card overflow-hidden">
+        <div class="grid grid-cols-2 border-b border-app text-center font-bold text-sm">
+          <button id="tab-profile-works" onclick="switchProfileTab('works')" class="py-3 border-b-2 border-teal-600 text-teal-600">રચનાઓ</button>
+          <button id="tab-profile-posts" onclick="switchProfileTab('posts')" class="py-3 opacity-60">પોસ્ટ</button>
+        </div>
+
+        <div id="profile-works-panel" class="p-4 space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-sm">લોકપ્રિય રચનાઓ</h3>
+            <div id="profile-popular-grid" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-sm">નવીનતમ રચનાઓ</h3>
+            <div id="profile-latest-grid" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <button onclick="switchMainView('rachanao')" class="w-full py-2.5 rounded-xl border border-app font-bold text-xs hover:bg-gray-500/5 transition">
+            બધી રચનાઓ જુઓ
+          </button>
+        </div>
+
+        <div id="profile-posts-panel" class="hidden p-4 space-y-3">
+          <div class="p-3 rounded-xl bg-gray-500/5 space-y-1">
+            <div class="flex items-center justify-between text-xs opacity-70">
+              <span>લેખક સંદેશ</span>
+              <span>વૈવિધ્ય</span>
+            </div>
+            <p class="text-sm">વૈવિધ્ય ડિજિટલ મેગેઝિનમાં જોડાવા બદલ સૌ વાચકો અને લેખક મિત્રોનો હૃદયપૂર્વક આભાર!</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM 5-TAB NAVIGATION BAR ================= -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 app-card rounded-none border-x-0 border-b-0 px-1 py-1.5 shadow-lg">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 text-center">
+      <button onclick="switchMainView('home')" data-nav="home" class="nav-btn py-1 flex flex-col items-center gap-0.5 text-primary font-bold">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px]">હોમ</span>
+      </button>
+      <button onclick="switchMainView('magazine')" data-nav="magazine" class="nav-btn py-1 flex flex-col items-center gap-0.5 opacity-65 font-medium">
+        <i class="fa-solid fa-book-open-reader text-base"></i>
+        <span class="text-[10px]">મેગેઝિન</span>
+      </button>
+      <button onclick="switchMainView('rachanao')" data-nav="rachanao" class="nav-btn py-1 flex flex-col items-center gap-0.5 opacity-65 font-medium">
+        <i class="fa-solid fa-feather-pointed text-base"></i>
+        <span class="text-[10px]">રચનાઓ</span>
+      </button>
+      <button onclick="switchMainView('challenges')" data-nav="challenges" class="nav-btn py-1 flex flex-col items-center gap-0.5 opacity-65 font-medium">
+        <i class="fa-solid fa-trophy text-base"></i>
+        <span class="text-[10px]">ચેલેન્જ</span>
+      </button>
+      <button onclick="switchMainView('profile')" data-nav="profile" class="nav-btn py-1 flex flex-col items-center gap-0.5 opacity-65 font-medium">
+        <i class="fa-solid fa-user text-base"></i>
+        <span class="text-[10px]">પ્રોફાઇલ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MODAL: NOTIFICATIONS ================= -->
+  <div id="modal-notifications" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-3">
+    <div class="app-card w-full max-w-md max-h-[80vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="p-4 border-b border-app flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-bell text-primary"></i> સૂચનાઓ
+        </h3>
+        <div class="flex items-center gap-2">
+          <button onclick="markAllNotificationsRead()" class="text-xs font-bold text-accent">બધું વાંચેલું કરો</button>
+          <button onclick="closeModal('modal-notifications')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notifications-list" class="p-3 overflow-y-auto space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: STREAK & COINS ================= -->
+  <div id="modal-streak" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="app-card w-full max-w-md p-5 space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-coins text-amber-500"></i> વાંચન સ્ટ્રીક અને સિક્કા
+        </h3>
+        <button onclick="closeModal('modal-streak')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between">
+        <div>
+          <p class="text-xs opacity-75">તમારું વર્તમાન બેલેન્સ</p>
+          <p class="text-2xl font-extrabold text-amber-600"><span id="modal-coin-balance">12</span> Coins</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs opacity-75">સતત વાંચન દિવસ</p>
+          <p class="text-xl font-extrabold text-primary"><span id="modal-streak-count">0</span> દિવસ</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="p-3 rounded-xl border border-app flex items-center justify-between">
+          <div>
+            <p class="font-bold">દૈનિક વાંચન (દિવસમાં 1 વાર)</p>
+            <p class="opacity-75">બીજા લેખકની રચના વાંચવા પર</p>
+          </div>
+          <span class="font-extrabold text-emerald-600">+1 Coin</span>
+        </div>
+        <div class="p-3 rounded-xl border border-app flex items-center justify-between">
+          <div>
+            <p class="font-bold">7 દિવસ સતત વાંચન પૂર્ણ</p>
+            <p class="opacity-75">7 દિવસ પૂરા થયા પછી જમા થશે</p>
+          </div>
+          <span class="font-extrabold text-amber-600">+5 Coins</span>
+        </div>
+        <div class="p-3 rounded-xl border border-app flex items-center justify-between">
+          <div>
+            <p class="font-bold">21 દિવસ સતત વાંચન પૂર્ણ</p>
+            <p class="opacity-75">21 દિવસ પૂરા થયા પછી જમા થશે</p>
+          </div>
+          <span class="font-extrabold text-amber-600">+20 Coins</span>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-streak')" class="w-full py-2.5 rounded-xl btn-primary font-bold text-sm">સમજાઈ ગયું</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: THEME SWITCHER ================= -->
+  <div id="modal-theme" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="app-card w-full max-w-sm p-5 space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">એપ થીમ કલર બદલો</h3>
+        <button onclick="closeModal('modal-theme')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <button onclick="applyTheme('default')" class="p-3 rounded-xl border border-app flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#C62828]"></span> રૂબી રેડ
+        </button>
+        <button onclick="applyTheme('theme-blue')" class="p-3 rounded-xl border border-app flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#1565C0]"></span> રોયલ બ્લુ
+        </button>
+        <button onclick="applyTheme('theme-green')" class="p-3 rounded-xl border border-app flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#2E7D32]"></span> એમરાલ્ડ ગ્રીન
+        </button>
+        <button onclick="applyTheme('theme-gold')" class="p-3 rounded-xl border border-app flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-[#EF6C00]"></span> કેસરી ગોલ્ડ
+        </button>
+        <button onclick="applyTheme('theme-dark')" class="col-span-2 p-3 rounded-xl border border-app flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-moon"></i> ડાર્ક મોડ (રાત્રિ વાંચન માટે)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: WRITE NEW RACHANA ================= -->
+  <div id="modal-write" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-3">
+    <div class="app-card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="p-4 border-b border-app flex items-center justify-between">
+        <h3 class="font-extrabold text-base">નવી કવિતા / વાર્તા / નવલકથા લખો</h3>
+        <button onclick="closeModal('modal-write')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="write-form" onsubmit="submitNewWork(event)" class="p-4 overflow-y-auto space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">પ્રકાર</label>
+            <select id="write-category" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-sm">
+              <option value="વાર્તા">વાર્તા</option>
+              <option value="કવિતા">કવિતા</option>
+              <option value="નવલકથા">નવલકથા</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ચેલેન્જ (વૈકલ્પિક)</label>
+            <select id="write-challenge-id" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-sm">
+              <option value="">સામાન્ય રચના</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">શીર્ષક *</label>
+          <input id="write-title" type="text" required placeholder="દા.ત., અનોખું બંધન" class="w-full p-2.5 rounded-xl border border-app bg-transparent" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">લેખકનું નામ *</label>
+            <input id="write-author" type="text" required value="Umesh Chavda" class="w-full p-2.5 rounded-xl border border-app bg-transparent" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">કવર ઇમેજ URL</label>
+            <input id="write-cover" type="url" placeholder="https://..." class="w-full p-2.5 rounded-xl border border-app bg-transparent" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">સારાંશ *</label>
+          <textarea id="write-summary" rows="2" required placeholder="રચનાનો ટૂંકો સારાંશ..." class="w-full p-2.5 rounded-xl border border-app bg-transparent"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">ટેગ્સ (અલ્પવિરામથી અલગ કરો)</label>
+          <input id="write-tags" type="text" placeholder="Romantic, Drama, ગુજરાતી સાહિત્ય" class="w-full p-2.5 rounded-xl border border-app bg-transparent" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">ભાગ ૧ નું લખાણ *</label>
+          <textarea id="write-content" rows="5" required placeholder="તમારી રચના અહીં લખો..." class="w-full p-2.5 rounded-xl border border-app bg-transparent"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl btn-primary font-bold text-sm shadow">
+          રચના પ્રકાશિત કરો
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD NEW PART / CHAPTER ================= -->
+  <div id="modal-add-chapter" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="app-card w-full max-w-md p-5 space-y-3 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">નવો ભાગ ઉમેરો</h3>
+        <button onclick="closeModal('modal-add-chapter')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="submitNewChapter(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold mb-1">ભાગનું શીર્ષક *</label>
+          <input id="chapter-title" type="text" required placeholder="દા.ત., અનોખું બંધન ભાગ ૪" class="w-full p-2.5 rounded-xl border border-app bg-transparent" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">ભાગનું લખાણ *</label>
+          <textarea id="chapter-content" rows="6" required placeholder="આગળનો ભાગ લખો..." class="w-full p-2.5 rounded-xl border border-app bg-transparent"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-primary font-bold text-sm">ભાગ સેવ કરો</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADMIN LOGIN (5-TAP TRIGGER) ================= -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="app-card w-full max-w-sm p-5 space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-primary"></i> એડમિન લોગિન
+        </h3>
+        <button onclick="closeModal('modal-admin-login')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs opacity-75">વૈવિધ્ય એડમિન પેનલ ખોલવા માટે પાસવર્ડ દાખલ કરો:</p>
+      <input id="admin-password-input" type="password" placeholder="એડમિન પાસવર્ડ" class="w-full p-3 rounded-xl border border-app bg-transparent text-sm" />
+      <button onclick="verifyAdminPassword()" class="w-full py-2.5 rounded-xl btn-primary font-bold text-sm">લોગિન કરો</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: 5-TAP ADMIN CONTROL PANEL ================= -->
+  <div id="modal-admin-panel" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-3">
+    <div class="app-card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="p-4 border-b border-app flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-primary flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i> વૈવિધ્ય એડમિન પેનલ
+        </h3>
+        <button onclick="closeModal('modal-admin-panel')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 4 Admin Sub-Tabs -->
+      <div class="grid grid-cols-4 border-b border-app text-[11px] font-bold text-center">
+        <button onclick="switchAdminTab('magazine')" id="admin-tab-magazine" class="py-2.5 border-b-2 border-red-600 text-primary">મેગેઝિન અંક</button>
+        <button onclick="switchAdminTab('challenges')" id="admin-tab-challenges" class="py-2.5 opacity-65">ચેલેન્જ & વિજેતા</button>
+        <button onclick="switchAdminTab('authors')" id="admin-tab-authors" class="py-2.5 opacity-65">બ્લુ ટિક & ડેટા</button>
+        <button onclick="switchAdminTab('ads')" id="admin-tab-ads" class="py-2.5 opacity-65">જાહેરાત & સૂચના</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4 text-sm flex-1">
+        
+        <!-- ADMIN TAB 1: MAGAZINE ISSUES MANAGER -->
+        <div id="admin-panel-magazine" class="space-y-4">
+          <form onsubmit="adminSaveMagazineIssue(event)" class="p-3.5 rounded-xl border border-app space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase text-primary">નવો મેગેઝિન અંક ઉમેરો (Firestore: issues)</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="admin-iss-num" type="text" required placeholder="અંક નંબર (દા.ત., અંક ૧૩)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+              <input id="admin-iss-date" type="text" required placeholder="મહિનો/તારીખ (દા.ત., જાન્યુઆરી 2027)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            </div>
+            <input id="admin-iss-title" type="text" required placeholder="અંકનું શીર્ષક (દા.ત., ઉત્તરાયણ વિશેષાંક)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <input id="admin-iss-cover" type="url" placeholder="કવર ઇમેજ URL (https://...)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <input id="admin-iss-pdf" type="url" placeholder="PDF / Flipbook લિંક (વૈકલ્પિક)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <textarea id="admin-iss-content" rows="4" required placeholder="અંકની સંપાદકીય નોંધ અને મુખ્ય લેખો/રચનાઓ અહીં લખો..." class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-primary font-bold text-xs">અંક પ્રકાશિત કરો & નોટિફિકેશન મોકલો</button>
+          </form>
+
+          <div class="space-y-2">
+            <h4 class="font-extrabold text-xs opacity-75">પ્રકાશિત અંકોની યાદી:</h4>
+            <div id="admin-issues-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: CHALLENGES & WINNER -->
+        <div id="admin-panel-challenges" class="hidden space-y-4">
+          <form onsubmit="adminCreateChallenge(event)" class="p-3.5 rounded-xl border border-app space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase text-primary">નવી Reading Challenge બનાવો</h4>
+            <input id="admin-ch-topic" type="text" required placeholder="ચેલેન્જ વિષય (દા.ત., વરસાદની એક સાંજ)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="admin-ch-days" type="number" min="1" max="60" value="7" required placeholder="દિવસ મર્યાદા" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+              <input id="admin-ch-prize" type="text" value="50 Coins + Home Spotlight" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl btn-primary font-bold text-xs">ચેલેન્જ પબ્લિશ કરો</button>
+          </form>
+
+          <div class="p-3.5 rounded-xl border border-app space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase text-amber-600">Home Page પર Winner જાહેર કરો</h4>
+            <select id="admin-winner-work-select" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs"></select>
+            <input id="admin-winner-topic-input" type="text" placeholder="ચેલેન્જ વિષયનું નામ" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <button onclick="adminSetHomeWinner()" class="w-full py-2 rounded-xl bg-amber-500 text-white font-bold text-xs">Winner Home Page પર મૂકો 🏆</button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 3: AUTHOR BLUE TICK & LEGACY SYNC -->
+        <div id="admin-panel-authors" class="hidden space-y-4">
+          <div class="space-y-2">
+            <p class="text-xs opacity-75">લેખકના નામ સામે બ્લુ ટિક (Verified Badge) ચાલુ અથવા બંધ કરો:</p>
+            <div id="admin-authors-list" class="space-y-2"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-app space-y-2">
+            <h4 class="font-extrabold text-xs uppercase text-accent">Firebase Firestore Sync (vaividhya-magazine-ed4ca)</h4>
+            <p class="text-[11px] opacity-75">જૂના Firestore કલેક્શન (`issues`, `posts`/`stories`, `authors`) માંથી ફરી ડેટા લોડ કરવા નીચે ક્લિક કરો:</p>
+            <button onclick="manualRefreshFromFirestore()" class="w-full py-2 rounded-xl bg-teal-600 text-white font-bold text-xs">
+              <i class="fa-solid fa-rotate mr-1"></i> જૂનો Firestore ડેટા રિફ્રેશ કરો
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 4: SPONSOR ADS & CUSTOM NOTIFICATION -->
+        <div id="admin-panel-ads" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl border border-app space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase text-primary">સ્પોન્સર / પુસ્તક જાહેરાત બેનર</h4>
+            <label class="flex items-center gap-2 text-xs font-bold">
+              <input id="admin-ad-active" type="checkbox" class="w-4 h-4 accent-red-600" />
+              Home Page પર જાહેરાત ચાલુ રાખો
+            </label>
+            <input id="admin-ad-title" type="text" placeholder="જાહેરાત શીર્ષક" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <input id="admin-ad-img" type="url" placeholder="બેનર ઇમેજ URL" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <input id="admin-ad-link" type="url" placeholder="ક્લિક લિંક (https://...)" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <button onclick="adminSaveAdSettings()" class="w-full py-2 rounded-xl btn-primary font-bold text-xs">જાહેરાત સેવ કરો</button>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-app space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase text-accent">વાચકોને ખાસ સૂચના મોકલો</h4>
+            <input id="admin-custom-notif-title" type="text" placeholder="સૂચના શીર્ષક" class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <input id="admin-custom-notif-body" type="text" placeholder="સૂચના વિગત..." class="w-full p-2.5 rounded-xl border border-app bg-transparent text-xs" />
+            <button onclick="adminSendCustomNotification()" class="w-full py-2 rounded-xl bg-teal-600 text-white font-bold text-xs">નોટિફિકેશન મોકલો 🔔</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE FIRESTORE (LEGACY + MODERN SYNC) ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // તમારા Firebase Console (vaividhya-magazine-ed4ca) ની apiKey અને appId અહીં મૂકો:
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "vaividhya-magazine-ed4ca.firebaseapp.com",
+      projectId: "vaividhya-magazine-ed4ca",
+      storageBucket: "vaividhya-magazine-ed4ca.appspot.com",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    let db = null;
+    try {
+      if (firebaseConfig.apiKey) {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+      }
+    } catch (e) {
+      console.warn("Firebase init fallback:", e.message);
+    }
+
+    // Save state & individual collections so both old and new schemas stay in sync
+    window.syncAllToFirestore = async function(appState) {
+      if (!db) return;
+      try {
+        await setDoc(doc(db, "vaividhya_app", "main_state"), {
+          winner: appState.winner,
+          adBanner: appState.adBanner,
+          challenges: appState.challenges,
+          notifications: appState.notifications,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+
+        for (const iss of appState.issues) {
+          await setDoc(doc(db, "issues", iss.id), iss, { merge: true });
+        }
+        for (const auth of appState.authors) {
+          await setDoc(doc(db, "authors", auth.id), auth, { merge: true });
+        }
+        for (const work of appState.works) {
+          await setDoc(doc(db, "stories", work.id), work, { merge: true });
+        }
+      } catch (err) {
+        console.error("Firestore write error:", err);
+      }
+    };
+
+    window.deleteIssueFromFirestore = async function(issueId) {
+      if (!db) return;
+      try {
+        await deleteDoc(doc(db, "issues", issueId));
+      } catch (e) {}
+    };
+
+    // Backward-compatible loader: reads old 'issues', 'posts'/'stories', 'authors' collections
+    window.fetchLegacyAndModernFirestore = async function() {
+      if (!db) return null;
+      try {
+        const result = { issues: [], works: [], authors: [], main: null };
+
+        const mainSnap = await getDoc(doc(db, "vaividhya_app", "main_state"));
+        if (mainSnap.exists()) result.main = mainSnap.data();
+
+        // 1. Read Magazine Issues ('issues' or 'magazines')
+        for (const colName of ["issues", "magazines"]) {
+          const snap = await getDocs(collection(db, colName));
+          snap.forEach(d => {
+            const raw = d.data();
+            result.issues.push({
+              id: d.id,
+              issueNumber: raw.issueNumber || raw.ank || raw.number || "અંક",
+              title: raw.title || raw.name || "વૈવિધ્ય અંક",
+              date: raw.date || raw.month || "2026",
+              cover: raw.cover || raw.coverUrl || raw.image || "https://placehold.co/300x420/C62828/FFFFFF?text=Vaividhya",
+              pdfUrl: raw.pdfUrl || raw.link || raw.url || "",
+              editorial: raw.editorial || raw.description || raw.summary || "",
+              articles: Array.isArray(raw.articles) ? raw.articles : [
+                {
+                  heading: raw.title || "અંક વિશેષ લેખ",
+                  author: raw.author || "સંપાદક મંડળ",
+                  body: raw.content || raw.description || "આ અંકની સંપૂર્ણ સામગ્રી."
+                }
+              ],
+              createdAt: raw.createdAt || Date.now()
+            });
+          });
+        }
+
+        // 2. Read Authors ('authors' or 'users')
+        for (const colName of ["authors", "users"]) {
+          const snap = await getDocs(collection(db, colName));
+          snap.forEach(d => {
+            const raw = d.data();
+            if (raw.name || raw.authorName) {
+              result.authors.push({
+                id: d.id,
+                name: raw.name || raw.authorName,
+                verified: Boolean(raw.verified || raw.blueTick || raw.isVerified),
+                avatar: raw.avatar || raw.photoUrl || `https://placehold.co/120x120/C62828/FFFFFF?text=${encodeURIComponent((raw.name || "V").slice(0, 2))}`,
+                bio: raw.bio || raw.about || "વૈવિધ્ય મેગેઝિનના લેખક",
+                coinsEarned: raw.coinsEarned || 0
+              });
+            }
+          });
+        }
+
+        // 3. Read Stories/Poems/Novels ('stories', 'posts', 'rachanao')
+        for (const colName of ["stories", "posts", "rachanao"]) {
+          const snap = await getDocs(collection(db, colName));
+          snap.forEach(d => {
+            const raw = d.data();
+            const title = raw.title || raw.name;
+            if (!title) return;
+            const parts = Array.isArray(raw.parts) && raw.parts.length ? raw.parts : [{
+              id: d.id + "_p1",
+              number: 1,
+              title: `${title} - ભાગ ૧`,
+              rating: raw.rating || 4.8,
+              views: raw.views || 100,
+              minutes: 5,
+              date: raw.date || "2026",
+              comments: 0,
+              progress: 0,
+              content: raw.content || raw.body || raw.description || ""
+            }];
+            result.works.push({
+              id: d.id,
+              title,
+              authorId: raw.authorId || "auth_umesh",
+              authorName: raw.authorName || raw.author || "Umesh Chavda",
+              category: raw.category || raw.type || "વાર્તા",
+              cover: raw.cover || raw.coverUrl || raw.image || "https://placehold.co/300x440/C62828/FFFFFF?text=Vaividhya",
+              rating: Number(raw.rating) || 4.8,
+              ratingCount: Number(raw.ratingCount) || 25,
+              readTime: raw.readTime || "10 min",
+              views: Number(raw.views) || 150,
+              gifts: Number(raw.gifts) || 0,
+              summary: raw.summary || raw.description || (parts[0].content || "").slice(0, 140),
+              tags: Array.isArray(raw.tags) ? raw.tags : [raw.category || "ગુજરાતી સાહિત્ય"],
+              challengeId: raw.challengeId || "",
+              createdAt: raw.createdAt || Date.now(),
+              parts
+            });
+          });
+        }
+
+        return result;
+      } catch (err) {
+        console.warn("Legacy fetch error:", err);
+        return null;
+      }
+    };
+  </script>
+
+  <!-- ================= MAIN APPLICATION LOGIC ================= -->
+  <script>
+    const STORAGE_KEY = "vaividhya_merged_v3";
+    const ADMIN_PASS = "GYZink33A991P";
+
+    const DEFAULT_STATE = {
+      currentUser: {
+        id: "user_shreek",
+        name: "Shreek...",
+        coins: 12,
+        readingStreak: 3,
+        lastCoinReadDate: "",
+        lastStreakDate: "",
+        unlockedChapters: ["w1_p1", "w2_p1", "w3_p1", "w4_p1"]
+      },
+      theme: "default",
+      winner: {
+        authorName: "Umesh Chavda",
+        storyTitle: "અનોખું બંધન",
+        challengeTopic: "સંબંધોની અનોખી સફર",
+        workId: "w1"
+      },
+      adBanner: {
+        isActive: true,
+        title: "વૈવિધ્ય પ્રકાશન - ગુજરાતી પુસ્તકો અને વિશેષ અંકો માટે મુલાકાત લો",
+        imageUrl: "https://placehold.co/640x160/8E0000/FFFFFF?text=Vaividhya+Magazine+Sponsor",
+        linkUrl: "https://umeshchavda4you.github.io/Vaividhya/"
+      },
+      issues: [
+        {
+          id: "iss_12",
+          issueNumber: "અંક ૧૨",
+          title: "વૈવિધ્ય - ડિસેમ્બર વિશેષાંક",
+          date: "ડિસેમ્બર 2026",
+          cover: "https://placehold.co/300x420/C62828/FFFFFF?text=%E0%AA%B5%E0%AB%88%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AB%8D%E0%AA%AF+%E0%AA%85%E0%AA%82%E0%AA%95+%E0%AB%A7%E0%AB%A8",
+          pdfUrl: "",
+          editorial: "વૈવિધ્યના ૧૨મા અંકમાં આપ સૌ સાહિત્યપ્રેમીઓનું સ્વાગત છે. આ અંકમાં જીવનના સંવેદનશીલ પ્રસંગો, નવી કવિતાઓ અને રહસ્યમય વાર્તાઓનો સંગ્રહ રજૂ કર્યો છે.",
+          createdAt: 1733200000,
+          articles: [
+            {
+              heading: "સંપાદકીય: શબ્દોની સફર",
+              author: "Umesh Chavda",
+              body: "સાહિત્ય એ સમાજનો અરીસો છે. વૈવિધ્ય મેગેઝિનના દરેક અંકમાં નવોદિત અને પીઢ લેખકોની કલમને એક મંચ આપવાનો અમારો નમ્ર પ્રયાસ છે. આપના પ્રતિભાવો અમને સતત પ્રેરણા આપે છે."
+            },
+            {
+              heading: "ગઝલ: સમયની રેત પર",
+              author: "Umesh Chavda",
+              body: "સમયની રેત પર પગલાં કંડારીને અમે ચાલ્યા,\nઅધૂરા શ્વાસમાં સપનાં સજાવીને અમે ચાલ્યા.\n\nમળ્યા જે મોડ પર અજાણ્યા ચહેરાઓ જીવનમાં,\nએ સૌને સ્નેહના તાંતણે બાંધીને અમે ચાલ્યા."
+            }
+          ]
+        },
+        {
+          id: "iss_11",
+          issueNumber: "અંક ૧૧",
+          title: "વૈવિધ્ય - દીપોત્સવી વિશેષાંક",
+          date: "નવેમ્બર 2026",
+          cover: "https://placehold.co/300x420/AD1457/FFFFFF?text=%E0%AA%B5%E0%AB%88%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AB%8D%E0%AA%AF+%E0%AA%85%E0%AA%82%E0%AA%95+%E0%AB%A7%E0%AB%A7",
+          pdfUrl: "",
+          editorial: "પ્રકાશના પર્વ નિમિત્તે વૈવિધ્યનો ખાસ દીપોત્સવી અંક — નવી આશા, નવા વિચારો અને ઉત્સવના રંગો સાથે.",
+          createdAt: 1730500000,
+          articles: [
+            {
+              heading: "દીવડાનો અજવાસ (ટૂંકી વાર્તા)",
+              author: "Shreek...",
+              body: "નાનકડા ગામના છેવાડે આવેલા ઘરમાં આજે વર્ષો પછી દીવડો પ્રગટ્યો હતો. સંબંધોની મીઠાશ અને ક્ષમાની ભાવનાએ આખા પરિવારમાં નવો ઉજાસ પાથરી દીધો."
+            }
+          ]
+        },
+        {
+          id: "iss_10",
+          issueNumber: "અંક ૧૦",
+          title: "વૈવિધ્ય - શરદ પૂનમ અંક",
+          date: "ઓક્ટોબર 2026",
+          cover: "https://placehold.co/300x420/1565C0/FFFFFF?text=%E0%AA%B5%E0%AB%88%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AB%8D%E0%AA%AF+%E0%AA%85%E0%AA%82%E0%AA%95+%E0%AB%A7%E0%AB%A6",
+          pdfUrl: "",
+          editorial: "શરદ પૂનમની ચાંદની અને ગુજરાતી લોકસાહિત્ય તથા કવિતાઓનો રસથાળ.",
+          createdAt: 1727800000,
+          articles: [
+            {
+              heading: "ચાંદની રાતનો સંગીતમય પ્રવાસ",
+              author: "Umesh Chavda",
+              body: "પૂનમની રાત્રે જ્યારે આકાશમાંથી અમૃત વરસતું હોય ત્યારે કવિનું હૃદય આપોઆપ શબ્દોમાં વહેવા લાગે છે."
+            }
+          ]
+        }
+      ],
+      authors: [
+        {
+          id: "auth_umesh",
+          name: "Umesh Chavda",
+          verified: true,
+          avatar: "https://placehold.co/120x120/C62828/FFFFFF?text=UC",
+          bio: "ગુજરાતી નવલકથા, રહસ્યમય વાર્તાઓ અને સંવેદનશીલ કવિતાઓના સર્જક.",
+          coinsEarned: 48
+        },
+        {
+          id: "user_shreek",
+          name: "Shreek...",
+          verified: false,
+          avatar: "https://placehold.co/120x120/00897B/FFFFFF?text=SH",
+          bio: "નવોદિત ગુજરાતી વાર્તાકાર અને કવિ.",
+          coinsEarned: 12
+        }
+      ],
+      challenges: [
+        {
+          id: "ch_1",
+          topic: "વરસાદની એક સાંજ અને અધૂરી વાત",
+          limitDays: 7,
+          prize: "50 Coins + Home Page Winner Spotlight",
+          createdAt: "01/12/2026"
+        },
+        {
+          id: "ch_2",
+          topic: "માતૃભૂમિ અને દેશપ્રેમ (કવિતા/વાર્તા)",
+          limitDays: 14,
+          prize: "100 Coins + Verified Blue Tick Priority",
+          createdAt: "28/11/2026"
+        }
+      ],
+      notifications: [
+        {
+          id: "n1",
+          type: "issue",
+          title: "વૈવિધ્ય અંક ૧૨ પ્રકાશિત!",
+          body: "નવો મેગેઝિન અંક હવે 'મેગેઝિન' ટેબમાં વાંચવા માટે ઉપલબ્ધ છે.",
+          time: "હમણાં જ",
+          read: false
+        },
+        {
+          id: "n2",
+          type: "story",
+          title: "Umesh Chavda એ નવો ભાગ ઉમેર્યો",
+          body: "'અનોખું બંધન ભાગ ૨' હવે વાંચો.",
+          time: "2 કલાક પહેલા",
+          read: false
+        }
+      ],
+      works: [
+        {
+          id: "w1",
+          title: "અનોખું બંધન",
+          authorId: "auth_umesh",
+          authorName: "Umesh Chavda",
+          category: "નવલકથા",
+          cover: "https://placehold.co/300x440/1E3A8A/FFFFFF?text=%E0%AA%85%E0%AA%A8%E0%AB%8B%E0%AA%96%E0%AB%81%E0%AA%82+%E0%AA%AC%E0%AA%82%E0%AA%A7%E0%AA%A8",
+          rating: 4.8,
+          ratingCount: 194,
+          readTime: "2 hrs 1 min",
+          views: 5120,
+          gifts: 24,
+          summary: "અમદાવાદના કાલુપુર રેલ્વે સ્ટેશન પર એક સુંદર મધ્યમ વર્ગની છોકરી બાંકડે બેઠી હતી. લગભગ તે પણ મારી જેમ ટ્રેનની રાહ જોતી હશે. રાત્રે ૨ વાગ્યાની મારી ટ્રેન હતી પણ મારી હંમેશાં ટેવ છે કે સમય કરતાં ૨૦ મિનિટ વહેલા પહોંચી જવું. એ એક મુલાકાતે બંનેની જિંદગી કાયમ માટે બદલી નાખી...",
+          tags: ["Romantic Angst", "Crime Thriller", "Drama"],
+          challengeId: "",
+          createdAt: 1733000001,
+          parts: [
+            {
+              id: "w1_p1",
+              number: 1,
+              title: "અનોખું બંધન ભાગ ૧",
+              rating: 4.8,
+              views: 427,
+              minutes: 5,
+              date: "22/9/24",
+              comments: 10,
+              progress: 100,
+              content: "અમદાવાદના કાલુપુર રેલ્વે સ્ટેશન પર રાત્રિના સન્નાટા વચ્ચે ટ્રેનની વ્હીસલ ગુંજી રહી હતી. પ્લેટફોર્મ નંબર ૪ ના છેડે એક લાકડાના બાંકડા પર બેઠેલી એ યુવતી વારંવાર પોતાની ઘડિયાળ તરફ જોઈ રહી હતી.\n\nમેં મારી બેગ બાજુમાં મૂકી અને થોડે દૂર ઊભા રહીને જોયું તો તેની આંખોમાં એક અજીબ બેચેની હતી. અચાનક તેણે મારી સામે જોયું અને ધીમેથી પૂછ્યું, 'શું રાજકોટ જતી ટ્રેન આ જ પ્લેટફોર્મ પર આવશે?'\n\nઆ એક નાનકડા પ્રશ્નથી શરૂ થયેલી વાતચીત ક્યારે એક અનોખા બંધનમાં ફેરવાઈ ગઈ તેની અમને બંનેને ખબર જ ન પડી..."
+            },
+            {
+              id: "w1_p2",
+              number: 2,
+              title: "અનોખું બંધન ભાગ ૨",
+              rating: 4.8,
+              views: 362,
+              minutes: 4,
+              date: "25/9/24",
+              comments: 6,
+              progress: 0,
+              content: "ટ્રેન ઉપડ્યા પછી બારી બહાર દોડતા અંધારા વચ્ચે તેણે પોતાનું નામ 'અનુ' જણાવ્યું. તેના અવાજમાં એક ઊંડું રહસ્ય છુપાયેલું હતું. તેણે કહ્યું કે તે કોઈ ખાસ હેતુથી આ મુસાફરી કરી રહી છે અને સવાર પડતાં પહેલાં તેણે પોતાની મંઝિલ સુધી પહોંચવું જરૂરી છે..."
+            },
+            {
+              id: "w1_p3",
+              number: 3,
+              title: "અનોખું બંધન ભાગ ૩",
+              rating: 4.9,
+              views: 332,
+              minutes: 4,
+              date: "26/9/24",
+              comments: 5,
+              progress: 0,
+              content: "વહેલી સવારે સુરેન્દ્રનગર સ્ટેશન આવતાં જ ટ્રેન અચાનક ઊભી રહી ગઈ. બહાર પ્લેટફોર્મ પર પોલીસની હલચલ જોઈને અનુના ચહેરાનો રંગ ઊડી ગયો. તેણે મને એક બંધ પરબીડિયું આપતાં કહ્યું — 'જો હું પાછી ન ફરું, તો આ પત્ર સરનામે પહોંચાડી દેજો...'"
+            }
+          ]
+        },
+        {
+          id: "w2",
+          title: "અનુ",
+          authorId: "auth_umesh",
+          authorName: "Umesh Chavda",
+          category: "વાર્તા",
+          cover: "https://placehold.co/300x440/7C2D12/FFFFFF?text=%E0%AA%85%E0%AA%A8%E0%AB%81",
+          rating: 4.8,
+          ratingCount: 88,
+          readTime: "45 min",
+          views: 1150,
+          gifts: 14,
+          summary: "એક સંવેદનશીલ યુવતીના સપનાં, સંઘર્ષ અને આત્મસન્માનની હૃદયસ્પર્શી વાર્તા.",
+          tags: ["Family", "Emotional"],
+          challengeId: "",
+          createdAt: 1733000002,
+          parts: [
+            {
+              id: "w2_p1",
+              number: 1,
+              title: "અનુ - ભાગ ૧",
+              rating: 4.8,
+              views: 610,
+              minutes: 6,
+              date: "10/10/24",
+              comments: 8,
+              progress: 100,
+              content: "સવારના પહેલા કિરણ સાથે અનુ જ્યારે આંગણામાં તુલસીને જળ ચઢાવતી, ત્યારે તેના ચહેરા પર એક અનોખું તેજ ઝળકતું..."
+            },
+            {
+              id: "w2_p2",
+              number: 2,
+              title: "અનુ - ભાગ ૨",
+              rating: 4.8,
+              views: 540,
+              minutes: 5,
+              date: "14/10/24",
+              comments: 4,
+              progress: 0,
+              content: "સમયના વહેણ સાથે અનુએ સાબિત કરી બતાવ્યું કે મક્કમ મનોબળ હોય તો કોઈ પણ મુશ્કેલી રસ્તો રોકી શકતી નથી."
+            }
+          ]
+        },
+        {
+          id: "w3",
+          title: "અકસ્માત",
+          authorId: "auth_umesh",
+          authorName: "Umesh Chavda",
+          category: "વાર્તા",
+          cover: "https://placehold.co/300x440/065F46/FFFFFF?text=%E0%AA%85%E0%AA%95%E0%AA%B8%E0%AB%8D%E0%AA%AE%E0%AA%BE%E0%AA%A4",
+          rating: 4.3,
+          ratingCount: 64,
+          readTime: "15 min",
+          views: 1520,
+          gifts: 9,
+          summary: "હાઈવે પર બનેલી એક ઘટના જેણે બે અજાણ્યા પરિવારોને માનવતાના તાંતણે જોડી દીધા.",
+          tags: ["Thriller", "Humanity"],
+          challengeId: "",
+          createdAt: 1733000003,
+          parts: [
+            {
+              id: "w3_p1",
+              number: 1,
+              title: "અકસ્માત - ભાગ ૧",
+              rating: 4.3,
+              views: 1520,
+              minutes: 7,
+              date: "02/11/24",
+              comments: 12,
+              progress: 100,
+              content: "વરસાદી રાત્રે હાઈવે પર લાલ કારની હેડલાઈટ અચાનક થંભી ગઈ. સામે પડેલી એક નાની ડાયરીએ આખી ઘટનાનો ભેદ ઉકેલી નાખ્યો..."
+            }
+          ]
+        },
+        {
+          id: "w4",
+          title: "જાગો હે ભારતવાસી!",
+          authorId: "auth_umesh",
+          authorName: "Umesh Chavda",
+          category: "કવિતા",
+          cover: "https://placehold.co/300x440/0284C7/FFFFFF?text=%E0%AA%9C%E0%AA%BE%E0%AA%97%E0%AB%8B+%E0%AA%B9%E0%AB%87+%E0%AA%AD%E0%AA%BE%E0%AA%B0%E0%AA%A4%E0%AA%B5%E0%AA%BE%E0%AA%B8%E0%AB%80",
+          rating: 5.0,
+          ratingCount: 42,
+          readTime: "4 min",
+          views: 410,
+          gifts: 19,
+          summary: "રાષ્ટ્રપ્રેમ અને યુવા ચેતનાને જગાડતી જોમવંતી ગુજરાતી કવિતા.",
+          tags: ["દેશભક્તિ", "કવિતા"],
+          challengeId: "ch_2",
+          createdAt: 1733000004,
+          parts: [
+            {
+              id: "w4_p1",
+              number: 1,
+              title: "જાગો હે ભારતવાસી!",
+              rating: 5.0,
+              views: 410,
+              minutes: 4,
+              date: "29/11/24",
+              comments: 9,
+              progress: 100,
+              content: "જાગો હે ભારતવાસી, નવયુગનો શંખ ફૂંકાયો છે,\nતિરંગાની શાન કાજે, નવો સૂરજ ઉગાયો છે.\n\nકર્મ થકી કંડારીએ, સોનેરી આજ ઇતિહાસ,\nસત્ય, પ્રેમ ને એકતાનો, જગમાં ફેલાવીએ ઉજાસ!"
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadLocalState();
+    let currentCategory = "all";
+    let viewHistory = ["home"];
+    let activeWorkId = null;
+    let activePartIndex = 0;
+    let activeProfileAuthorId = "auth_umesh";
+    let isSummaryExpanded = false;
+    let readerFontSize = 16;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            issues: Array.isArray(parsed.issues) && parsed.issues.length ? parsed.issues : DEFAULT_STATE.issues,
+            works: Array.isArray(parsed.works) && parsed.works.length ? parsed.works : DEFAULT_STATE.works,
+            authors: Array.isArray(parsed.authors) && parsed.authors.length ? parsed.authors : DEFAULT_STATE.authors
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (window.syncAllToFirestore) {
+          window.syncAllToFirestore(state);
+        }
+      } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    // Merge legacy Firestore data without losing local/existing items
+    async function mergeCloudData() {
+      if (!window.fetchLegacyAndModernFirestore) return;
+      const cloud = await window.fetchLegacyAndModernFirestore();
+      if (!cloud) return;
+
+      const mergeById = (existingArr, incomingArr) => {
+        const map = new Map(existingArr.map(item => [item.id, item]));
+        incomingArr.forEach(item => map.set(item.id, { ...map.get(item.id), ...item }));
+        return Array.from(map.values());
+      };
+
+      if (cloud.issues.length) state.issues = mergeById(state.issues, cloud.issues);
+      if (cloud.authors.length) state.authors = mergeById(state.authors, cloud.authors);
+      if (cloud.works.length) state.works = mergeById(state.works, cloud.works);
+      if (cloud.main) {
+        if (cloud.main.winner) state.winner = cloud.main.winner;
+        if (cloud.main.adBanner) state.adBanner = cloud.main.adBanner;
+        if (Array.isArray(cloud.main.challenges) && cloud.main.challenges.length) state.challenges = cloud.main.challenges;
+        if (Array.isArray(cloud.main.notifications) && cloud.main.notifications.length) state.notifications = cloud.main.notifications;
+      }
+
+      saveState();
+      renderHome();
+      renderMagazineList();
+    }
+
+    async function manualRefreshFromFirestore() {
+      await mergeCloudData();
+      renderAdminPanel();
+      showToast("જૂનો અને નવો Firestore ડેટા સિંક થઈ ગયો છે!", "success");
+    }
+
+    // ==================== TOAST & MODALS ====================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-600 text-white" :
+                 type === "warning" ? "bg-amber-600 text-white" : "bg-gray-900 text-white";
+      el.className = `${bg} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-center animate-slide-up`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    // ==================== 5-TAP SECRET ADMIN PANEL ====================
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("brand-tap-target").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById("admin-password-input").value = "";
+        openModal("modal-admin-login");
+      }
+    });
+
+    function verifyAdminPassword() {
+      if (document.getElementById("admin-password-input").value.trim() === ADMIN_PASS) {
+        closeModal("modal-admin-login");
+        renderAdminPanel();
+        openModal("modal-admin-panel");
+        showToast("એડમિન પેનલ ખુલી ગઈ છે", "success");
+      } else {
+        showToast("ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.", "warning");
+      }
+    }
+
+    // ==================== THEME SWITCHER ====================
+    function applyTheme(themeName) {
+      state.theme = themeName;
+      document.body.className = "pb-24 " + (themeName !== "default" ? themeName : "");
+      saveState();
+      closeModal("modal-theme");
+      showToast("થીમ કલર બદલાઈ ગયો છે!");
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchMainView(viewName) {
+      viewHistory = [viewName];
+      ["view-home", "view-magazine", "view-issue-reader", "view-rachanao", "view-detail", "view-reader", "view-challenges", "view-profile"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      document.getElementById("main-header").classList.remove("hidden");
+      document.getElementById("sub-header").classList.add("hidden");
+      document.getElementById("bottom-nav").classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle("text-primary", active);
+        btn.classList.toggle("font-bold", active);
+        btn.classList.toggle("opacity-65", !active);
+      });
+
+      if (viewName === "home") {
+        document.getElementById("view-home").classList.remove("hidden");
+        renderHome();
+      } else if (viewName === "magazine") {
+        document.getElementById("view-magazine").classList.remove("hidden");
+        renderMagazineList();
+      } else if (viewName === "rachanao") {
+        document.getElementById("view-rachanao").classList.remove("hidden");
+        renderRachanaoList();
+      } else if (viewName === "challenges") {
+        document.getElementById("view-challenges").classList.remove("hidden");
+        renderChallenges();
+      } else if (viewName === "profile") {
+        document.getElementById("view-profile").classList.remove("hidden");
+        renderAuthorProfile(activeProfileAuthorId);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (viewHistory.length > 1) {
+        viewHistory.pop();
+        const prev = viewHistory[viewHistory.length - 1];
+        if (prev === "detail" && activeWorkId) {
+          openWorkDetail(activeWorkId, true);
+          return;
+        }
+        if (prev === "magazine" || prev === "rachanao" || prev === "challenges" || prev === "profile") {
+          switchMainView(prev);
+          return;
+        }
+      }
+      switchMainView("home");
+    }
+
+    function formatViews(num) {
+      return num >= 1000 ? (num / 1000).toFixed(1) + "K" : String(num);
+    }
+
+    // ==================== HOME RENDERING ====================
+    function createWorkCardHTML(work) {
+      return `
+        <div onclick="openWorkDetail('${work.id}')" class="cursor-pointer group space-y-1.5">
+          <div class="relative aspect-[2/3] rounded-xl overflow-hidden shadow-sm bg-gray-200">
+            <img src="${work.cover}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/300x440/C62828/FFFFFF?text=Vaividhya'" />
+            <span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full btn-primary text-[10px] font-bold flex items-center justify-center shadow">વૈ</span>
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-teal-700/90 text-white text-[10px] font-extrabold">
+              ${Number(work.rating).toFixed(1)} ★
+            </span>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-1.5 pt-4 flex items-center gap-1 text-white text-[10px] font-semibold">
+              <i class="fa-regular fa-file-lines"></i>
+              <span>${work.parts.length} ભાગ</span>
+            </div>
+          </div>
+          <h4 class="font-bold text-xs truncate">${work.title}</h4>
+          <p class="text-[10px] opacity-70 truncate">${formatViews(work.views)} વખત વંચાયું.</p>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      // Winner Banner
+      document.getElementById("winner-author-name").innerHTML = `${state.winner.authorName} <i class="fa-solid fa-circle-check text-sky-500 text-xs"></i>`;
+      document.getElementById("winner-story-title").textContent = `"${state.winner.storyTitle}"`;
+      document.getElementById("winner-challenge-topic").textContent = state.winner.challengeTopic;
+
+      // Latest Magazine Issue Highlight Card
+      const sortedIssues = [...state.issues].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const latestIssue = sortedIssues[0];
+      const issueCard = document.getElementById("home-latest-issue-card");
+      if (latestIssue) {
+        issueCard.classList.remove("hidden");
+        issueCard.onclick = () => openIssueReader(latestIssue.id);
+        document.getElementById("home-issue-cover").src = latestIssue.cover;
+        document.getElementById("home-issue-date").textContent = latestIssue.date;
+        document.getElementById("home-issue-title").textContent = `${latestIssue.issueNumber}: ${latestIssue.title}`;
+        document.getElementById("home-issue-desc").textContent = latestIssue.editorial || "આ અંકની રચનાઓ વાંચો.";
+      } else {
+        issueCard.classList.add("hidden");
+      }
+
+      // Sponsor Ad Banner
+      const adEl = document.getElementById("home-sponsor-ad");
+      if (state.adBanner && state.adBanner.isActive && state.adBanner.imageUrl) {
+        adEl.classList.remove("hidden");
+        document.getElementById("sponsor-ad-img").src = state.adBanner.imageUrl;
+        document.getElementById("sponsor-ad-title").textContent = state.adBanner.title;
+        document.getElementById("sponsor-ad-link").href = state.adBanner.linkUrl || "#";
+      } else {
+        adEl.classList.add("hidden");
+      }
+
+      const popular = [...state.works].sort((a, b) => b.views - a.views).slice(0, 6);
+      const latest = [...state.works].sort((a, b) => b.createdAt - a.createdAt).slice(0, 6);
+
+      document.getElementById("home-popular-grid").innerHTML = popular.map(createWorkCardHTML).join("");
+      document.getElementById("home-latest-grid").innerHTML = latest.map(createWorkCardHTML).join("");
+    }
+
+    // ==================== MAGAZINE ISSUES & ISSUE READER ====================
+    function renderMagazineList() {
+      const sorted = [...state.issues].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById("magazine-total-badge").textContent = `${sorted.length} અંક`;
+
+      document.getElementById("magazine-issues-grid").innerHTML = sorted.map(iss => `
+        <div onclick="openIssueReader('${iss.id}')" class="app-card overflow-hidden cursor-pointer group flex flex-col">
+          <div class="relative aspect-[3/4] bg-gray-200 overflow-hidden">
+            <img src="${iss.cover}" alt="${iss.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/300x420/C62828/FFFFFF?text=Vaividhya'" />
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full btn-primary text-[11px] font-extrabold shadow">
+              ${iss.issueNumber}
+            </span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between space-y-1.5">
+            <div>
+              <p class="text-[10px] opacity-70 font-semibold">${iss.date}</p>
+              <h3 class="font-extrabold text-sm line-clamp-2 mt-0.5">${iss.title}</h3>
+            </div>
+            <span class="text-xs font-bold text-primary pt-1">અંક વાંચો <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openIssueReader(issueId) {
+      const iss = state.issues.find(i => i.id === issueId);
+      if (!iss) return;
+
+      viewHistory.push("issue-reader");
+      ["view-home", "view-magazine", "view-issue-reader", "view-rachanao", "view-detail", "view-reader", "view-challenges", "view-profile"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("main-header").classList.add("hidden");
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("sub-header").classList.remove("hidden");
+      document.getElementById("view-issue-reader").classList.remove("hidden");
+
+      document.getElementById("sub-header-title").textContent = `${iss.issueNumber} - ${iss.title}`;
+      document.getElementById("sub-header-actions").innerHTML = "";
+
+      document.getElementById("issue-detail-cover").src = iss.cover;
+      document.getElementById("issue-detail-number").textContent = iss.issueNumber;
+      document.getElementById("issue-detail-title").textContent = iss.title;
+      document.getElementById("issue-detail-date").innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${iss.date}`;
+      document.getElementById("issue-detail-editorial").textContent = iss.editorial || "";
+
+      const pdfBtn = document.getElementById("issue-detail-pdf-btn");
+      if (iss.pdfUrl) {
+        pdfBtn.href = iss.pdfUrl;
+        pdfBtn.classList.remove("hidden");
+      } else {
+        pdfBtn.classList.add("hidden");
+      }
+
+      const articles = iss.articles || [];
+      document.getElementById("issue-detail-articles").innerHTML = articles.map((art, i) => `
+        <article class="app-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-app pb-2">
+            <h3 class="font-extrabold text-base text-primary">${i + 1}. ${art.heading}</h3>
+          </div>
+          <p class="text-xs font-bold opacity-75">લેખક: ${art.author}</p>
+          <div class="text-sm leading-7 whitespace-pre-line opacity-95 pt-1">${art.body}</div>
+        </article>
+      `).join("");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== RACHANAO TAB & DETAIL VIEW ====================
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? "cat-pill px-4 py-1.5 rounded-full text-xs font-bold btn-primary whitespace-nowrap"
+          : "cat-pill px-4 py-1.5 rounded-full text-xs font-semibold app-card whitespace-nowrap";
+      });
+      renderRachanaoList();
+    }
+
+    function renderRachanaoList() {
+      const q = (document.getElementById("rachana-search-input")?.value || "").trim().toLowerCase();
+      let list = state.works;
+      if (currentCategory !== "all") {
+        list = list.filter(w => w.category === currentCategory);
+      }
+      if (q) {
+        list = list.filter(w =>
+          w.title.toLowerCase().includes(q) ||
+          w.authorName.toLowerCase().includes(q) ||
+          (w.tags || []).some(t => t.toLowerCase().includes(q))
+        );
+      }
+      document.getElementById("rachanao-all-grid").innerHTML = list.length
+        ? list.map(createWorkCardHTML).join("")
+        : `<p class="col-span-3 text-center text-xs opacity-65 py-8">કોઈ રચના મળી નથી.</p>`;
+    }
+
+    function openWorkDetail(workId, skipHistory = false) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+      activeWorkId = workId;
+      isSummaryExpanded = false;
+      if (!skipHistory) viewHistory.push("detail");
+
+      ["view-home", "view-magazine", "view-issue-reader", "view-rachanao", "view-detail", "view-reader", "view-challenges", "view-profile"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("main-header").classList.add("hidden");
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("sub-header").classList.remove("hidden");
+      document.getElementById("view-detail").classList.remove("hidden");
+
+      const author = state.authors.find(a => a.id === work.authorId) || { name: work.authorName, verified: false, avatar: "https://placehold.co/100x100" };
+
+      document.getElementById("sub-header-title").textContent = work.title;
+      document.getElementById("sub-header-actions").innerHTML = `
+        <button onclick="shareWork('whatsapp')" class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm"><i class="fa-brands fa-whatsapp"></i></button>
+        <button onclick="shareWork('copy')" class="w-8 h-8 rounded-full hover:bg-gray-500/10 flex items-center justify-center text-sm"><i class="fa-solid fa-share-nodes"></i></button>
+      `;
+
+      document.getElementById("detail-cover").src = work.cover;
+      document.getElementById("detail-title").textContent = work.title;
+      document.getElementById("detail-author-avatar").src = author.avatar;
+      document.getElementById("detail-author-name").textContent = author.name;
+      document.getElementById("detail-author-verified").style.display = author.verified ? "inline-block" : "none";
+      document.getElementById("detail-category").textContent = work.category;
+      document.getElementById("detail-rating").textContent = Number(work.rating).toFixed(1);
+      document.getElementById("detail-rating-count").textContent = work.ratingCount;
+      document.getElementById("detail-read-time").textContent = work.readTime;
+      document.getElementById("detail-views").textContent = formatViews(work.views);
+      document.getElementById("detail-total-gifts").textContent = work.gifts || 0;
+
+      renderSummaryText(work);
+
+      document.getElementById("detail-tags").innerHTML = (work.tags || []).map(tag => `
+        <span class="px-3 py-1 rounded-full border border-app text-xs font-semibold text-accent">#${tag}</span>
+      `).join("");
+
+      document.getElementById("detail-parts-count").textContent = work.parts.length;
+      document.getElementById("detail-parts-list").innerHTML = work.parts.map((part, idx) => {
+        const isUnlocked = idx === 0 || work.authorId === state.currentUser.id || state.currentUser.unlockedChapters.includes(part.id);
+        return `
+          <div onclick="openChapterReader(${idx})" class="app-card p-3.5 space-y-2.5 cursor-pointer hover:border-red-400 transition">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-extrabold text-sm">${part.number}. ${part.title}</h4>
+              <span class="text-xs font-bold ${isUnlocked ? 'text-emerald-600' : 'text-amber-600'} shrink-0">
+                ${isUnlocked ? '<i class="fa-solid fa-book-open"></i>' : '<i class="fa-solid fa-lock mr-1"></i>1 Coin'}
+              </span>
+            </div>
+            <div class="flex items-center flex-wrap gap-3 text-[11px] opacity-70 font-medium">
+              <span><i class="fa-solid fa-star text-amber-400 mr-0.5"></i> ${part.rating}</span>
+              <span><i class="fa-regular fa-eye mr-0.5"></i> ${part.views}</span>
+              <span><i class="fa-regular fa-clock mr-0.5"></i> ${part.minutes} મિનિટ</span>
+              <span><i class="fa-regular fa-calendar mr-0.5"></i> ${part.date}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-block px-2.5 py-0.5 rounded-full border border-app text-[11px] font-bold text-accent">
+                ${part.comments || 0} પ્રતિભાવ
+              </span>
+              <span class="text-[11px] font-bold opacity-70">${part.progress || 0}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+              <div class="h-full bg-lime-500 rounded-full" style="width: ${part.progress || 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("sticky-current-part-label").textContent = work.parts[0] ? work.parts[0].title : work.title;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSummaryText(work) {
+      const el = document.getElementById("detail-summary");
+      const btn = document.getElementById("detail-summary-toggle");
+      if (work.summary.length <= 130) {
+        el.textContent = work.summary;
+        btn.classList.add("hidden");
+      } else {
+        btn.classList.remove("hidden");
+        el.textContent = isSummaryExpanded ? work.summary : work.summary.slice(0, 130) + " ...";
+        btn.textContent = isSummaryExpanded ? "ઓછું જુઓ" : "વધુ જુઓ";
+      }
+    }
+
+    function toggleSummaryExpand() {
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work) return;
+      isSummaryExpanded = !isSummaryExpanded;
+      renderSummaryText(work);
+    }
+
+    // ==================== CHAPTER READER + COIN & STREAK RULES ====================
+    function getDateOffsetString(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function openChapterReader(partIdx) {
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work || !work.parts[partIdx]) return;
+      const part = work.parts[partIdx];
+
+      const isAuthorSelf = work.authorId === state.currentUser.id;
+      const isUnlocked = partIdx === 0 || isAuthorSelf || state.currentUser.unlockedChapters.includes(part.id);
+
+      // Rule: Next chapter costs 1 Coin
+      if (!isUnlocked) {
+        if (state.currentUser.coins < 1) {
+          showToast("આગળનો ભાગ વાંચવા 1 Coin જરૂરી છે! બીજા લેખકની રચના વાંચીને Coin મેળવો.", "warning");
+          return;
+        }
+        state.currentUser.coins -= 1;
+        state.currentUser.unlockedChapters.push(part.id);
+        showToast("1 Coin વાપરીને નવો ભાગ અનલોક થયો!", "info");
+      }
+
+      activePartIndex = partIdx;
+      viewHistory.push("reader");
+      part.views += 1;
+      part.progress = 100;
+      work.views += 1;
+
+      // Rule: 1 Coin per day ONLY when reading ANOTHER author's work + 7-day (+5) & 21-day (+20) bonuses
+      let rewardMsg = "";
+      if (!isAuthorSelf) {
+        const today = getDateOffsetString(0);
+        const yesterday = getDateOffsetString(-1);
+
+        if (state.currentUser.lastCoinReadDate !== today) {
+          state.currentUser.coins += 1;
+          state.currentUser.lastCoinReadDate = today;
+
+          if (state.currentUser.lastStreakDate === yesterday) {
+            state.currentUser.readingStreak += 1;
+          } else {
+            state.currentUser.readingStreak = 1;
+          }
+          state.currentUser.lastStreakDate = today;
+
+          rewardMsg = `આજનું વાંચન પૂર્ણ: +1 Coin મળ્યો! (સતત ${state.currentUser.readingStreak} દિવસ)`;
+
+          if (state.currentUser.readingStreak === 7) {
+            state.currentUser.coins += 5;
+            rewardMsg = `🎉 7 દિવસ સતત વાંચન પૂરું થતાં +1 દૈનિક અને +5 બોનસ Coins જમા થયા!`;
+            showToast("🎉 7 દિવસ પૂરા! +5 બોનસ Coins જમા થયા!", "success");
+          } else if (state.currentUser.readingStreak === 21) {
+            state.currentUser.coins += 20;
+            rewardMsg = `🏆 21 દિવસ સતત વાંચન પૂરું થતાં +1 દૈનિક અને +20 બોનસ Coins જમા થયા!`;
+            showToast("🏆 21 દિવસ પૂરા! +20 બોનસ Coins જમા થયા!", "success");
+          } else {
+            showToast("+1 દૈનિક વાંચન Coin જમા થયો!", "success");
+          }
+        }
+      }
+
+      saveState();
+
+      document.getElementById("view-detail").classList.add("hidden");
+      document.getElementById("view-reader").classList.remove("hidden");
+      document.getElementById("sub-header-title").textContent = part.title;
+      document.getElementById("sub-header-actions").innerHTML = "";
+
+      document.getElementById("reader-work-title").textContent = work.title;
+      document.getElementById("reader-part-title").textContent = `${part.number}. ${part.title}`;
+      document.getElementById("reader-content").textContent = part.content;
+      document.getElementById("reader-content").style.fontSize = readerFontSize + "px";
+
+      const banner = document.getElementById("reader-reward-banner");
+      if (rewardMsg) {
+        banner.classList.remove("hidden");
+        document.getElementById("reader-reward-text").textContent = rewardMsg;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev-part").disabled = partIdx === 0;
+      const nextBtn = document.getElementById("btn-next-part");
+      if (partIdx + 1 < work.parts.length) {
+        nextBtn.disabled = false;
+        nextBtn.innerHTML = `આગળનો ભાગ (1 Coin) <i class="fa-solid fa-chevron-right ml-1"></i>`;
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "બધા ભાગ પૂર્ણ થયા";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateChapter(delta) { openChapterReader(activePartIndex + delta); }
+    function changeReaderFont(delta) {
+      readerFontSize = Math.min(24, Math.max(13, readerFontSize + delta));
+      document.getElementById("reader-content").style.fontSize = readerFontSize + "px";
+    }
+
+    // ==================== GIFT COINS & RATING ====================
+    function sendCoinGift(amount) {
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work) return;
+      if (state.currentUser.coins < amount) {
+        showToast(`પૂરતા Coins નથી (જરૂરી: ${amount} Coins). બીજાની રચના વાંચીને Coins મેળવો!`, "warning");
+        return;
+      }
+      state.currentUser.coins -= amount;
+      work.gifts = (work.gifts || 0) + amount;
+      const author = state.authors.find(a => a.id === work.authorId);
+      if (author) author.coinsEarned = (author.coinsEarned || 0) + amount;
+      saveState();
+      document.getElementById("detail-total-gifts").textContent = work.gifts;
+      showToast(`${work.authorName} ને ${amount} Coins પ્રોત્સાહન ભેટ મોકલી! 🎁`, "success");
+    }
+
+    function rateWork(stars) {
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work) return;
+      work.rating = +((work.rating * work.ratingCount + stars) / (work.ratingCount + 1)).toFixed(1);
+      work.ratingCount += 1;
+      saveState();
+      document.getElementById("detail-rating").textContent = work.rating.toFixed(1);
+      document.getElementById("detail-rating-count").textContent = work.ratingCount;
+      document.getElementById("star-rating-buttons").querySelectorAll("button").forEach((b, idx) => {
+        b.classList.toggle("text-amber-400", idx < stars);
+      });
+      showToast(`તમે ${stars} સ્ટાર રેટિંગ આપ્યું! ★`, "success");
+    }
+
+    // ==================== AUTHOR PROFILE PAGE ====================
+    function openAuthorProfileFromDetail() {
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work) return;
+      activeProfileAuthorId = work.authorId;
+      switchMainView("profile");
+    }
+
+    function selectProfileAuthor(authorId) {
+      activeProfileAuthorId = authorId;
+      renderAuthorProfile(authorId);
+    }
+
+    function renderAuthorProfile(authorId) {
+      // Author directory switcher pills
+      document.getElementById("authors-directory-bar").innerHTML = state.authors.map(a => `
+        <button onclick="selectProfileAuthor('${a.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 ${a.id === authorId ? 'btn-primary' : 'app-card'}">
+          <span>${a.name}</span>
+          ${a.verified ? '<i class="fa-solid fa-circle-check text-sky-400 text-[10px]"></i>' : ''}
+        </button>
+      `).join("");
+
+      const author = state.authors.find(a => a.id === authorId) || state.authors[0];
+      const authorWorks = state.works.filter(w => w.authorId === author.id);
+
+      document.getElementById("profile-avatar").src = author.avatar;
+      document.getElementById("profile-name").textContent = author.name;
+      document.getElementById("profile-verified-icon").style.display = author.verified ? "inline-block" : "none";
+      document.getElementById("profile-bio").textContent = author.bio || "વૈવિધ્ય મેગેઝિનના લેખક";
+      document.getElementById("profile-works-count").textContent = authorWorks.length;
+      document.getElementById("profile-total-reads").textContent = formatViews(authorWorks.reduce((s, w) => s + w.views, 0));
+      document.getElementById("profile-coins").textContent = author.id === state.currentUser.id ? state.currentUser.coins : (author.coinsEarned || 0);
+
+      const popular = [...authorWorks].sort((a, b) => b.views - a.views);
+      const latest = [...authorWorks].sort((a, b) => b.createdAt - a.createdAt);
+
+      document.getElementById("profile-popular-grid").innerHTML = popular.length ? popular.map(createWorkCardHTML).join("") : `<p class="col-span-3 text-xs opacity-60">હજુ કોઈ રચના નથી.</p>`;
+      document.getElementById("profile-latest-grid").innerHTML = latest.length ? latest.map(createWorkCardHTML).join("") : `<p class="col-span-3 text-xs opacity-60">હજુ કોઈ રચના નથી.</p>`;
+    }
+
+    function switchProfileTab(tab) {
+      const wBtn = document.getElementById("tab-profile-works");
+      const pBtn = document.getElementById("tab-profile-posts");
+      document.getElementById("profile-works-panel").classList.toggle("hidden", tab !== "works");
+      document.getElementById("profile-posts-panel").classList.toggle("hidden", tab !== "posts");
+      wBtn.className = tab === "works" ? "py-3 border-b-2 border-teal-600 text-teal-600" : "py-3 opacity-60";
+      pBtn.className = tab === "posts" ? "py-3 border-b-2 border-teal-600 text-teal-600" : "py-3 opacity-60";
+    }
+
+    // ==================== CHALLENGES & WRITE NEW WORK ====================
+    function renderChallenges() {
+      document.getElementById("challenges-list").innerHTML = state.challenges.map(ch => `
+        <div class="app-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-bold">
+              સમયમર્યાદા: ${ch.limitDays} દિવસ
+            </span>
+            <span class="text-[11px] opacity-65">શરૂઆત: ${ch.createdAt}</span>
+          </div>
+          <h3 class="font-extrabold text-base">${ch.topic}</h3>
+          <p class="text-xs opacity-80">પુરસ્કાર: <span class="font-bold text-amber-600">${ch.prize}</span></p>
+          <button onclick="openWriteModal('${ch.id}')" class="w-full py-2 rounded-xl btn-primary text-xs font-bold">
+            આ વિષય પર રચના લખો <i class="fa-solid fa-pen-nib ml-1"></i>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openWriteModal(preselectChallengeId = "") {
+      document.getElementById("write-challenge-id").innerHTML =
+        `<option value="">સામાન્ય રચના</option>` +
+        state.challenges.map(c => `<option value="${c.id}" ${c.id === preselectChallengeId ? "selected" : ""}>ચેલેન્જ: ${c.topic}</option>`).join("");
+      openModal("modal-write");
+    }
+
+    function submitNewWork(e) {
+      e.preventDefault();
+      const title = document.getElementById("write-title").value.trim();
+      const category = document.getElementById("write-category").value;
+      const authorName = document.getElementById("write-author").value.trim() || "Shreek...";
+      const cover = document.getElementById("write-cover").value.trim() || `https://placehold.co/300x440/C62828/FFFFFF?text=${encodeURIComponent(title)}`;
+      const summary = document.getElementById("write-summary").value.trim();
+      const tagsRaw = document.getElementById("write-tags").value.trim();
+      const content = document.getElementById("write-content").value.trim();
+      const challengeId = document.getElementById("write-challenge-id").value;
+
+      let author = state.authors.find(a => a.name.toLowerCase() === authorName.toLowerCase());
+      if (!author) {
+        author = {
+          id: "auth_" + Date.now(),
+          name: authorName,
+          verified: false,
+          avatar: `https://placehold.co/120x120/00897B/FFFFFF?text=${encodeURIComponent(authorName.slice(0, 2))}`,
+          bio: "વૈવિધ્ય મેગેઝિનના લેખક",
+          coinsEarned: 0
+        };
+        state.authors.push(author);
+      }
+
+      const newWork = {
+        id: "w_" + Date.now(),
+        title,
+        authorId: author.id,
+        authorName: author.name,
+        category,
+        cover,
+        rating: 5.0,
+        ratingCount: 1,
+        readTime: Math.max(2, Math.ceil(content.length / 400)) + " min",
+        views: 1,
+        gifts: 0,
+        summary,
+        tags: tagsRaw ? tagsRaw.split(",").map(t => t.trim()).filter(Boolean) : [category],
+        challengeId,
+        createdAt: Date.now(),
+        parts: [{
+          id: "p_" + Date.now(),
+          number: 1,
+          title: `${title} - ભાગ ૧`,
+          rating: 5.0,
+          views: 1,
+          minutes: Math.max(2, Math.ceil(content.length / 400)),
+          date: new Date().toLocaleDateString("gu-IN"),
+          comments: 0,
+          progress: 100,
+          content
+        }]
+      };
+
+      state.works.unshift(newWork);
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "story",
+        title: `${author.name} એ નવી ${category} લખી!`,
+        body: `"${title}" હવે વાંચવા માટે ઉપલબ્ધ છે.`,
+        time: "હમણાં જ",
+        read: false
+      });
+
+      saveState();
+      closeModal("modal-write");
+      document.getElementById("write-form").reset();
+      showToast(`"${title}" પ્રકાશિત થઈ ગઈ છે!`, "success");
+      openWorkDetail(newWork.id);
+    }
+
+    function submitNewChapter(e) {
+      e.preventDefault();
+      const work = state.works.find(w => w.id === activeWorkId);
+      if (!work) return;
+      const chTitle = document.getElementById("chapter-title").value.trim();
+      const chContent = document.getElementById("chapter-content").value.trim();
+
+      work.parts.push({
+        id: "p_" + Date.now(),
+        number: work.parts.length + 1,
+        title: chTitle,
+        rating: work.rating,
+        views: 1,
+        minutes: Math.max(2, Math.ceil(chContent.length / 400)),
+        date: new Date().toLocaleDateString("gu-IN"),
+        comments: 0,
+        progress: 0,
+        content: chContent
+      });
+
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "story",
+        title: `${work.authorName} એ નવો ભાગ ઉમેર્યો`,
+        body: `"${work.title}" નો ${chTitle} હવે વાંચો.`,
+        time: "હમણાં જ",
+        read: false
+      });
+
+      saveState();
+      closeModal("modal-add-chapter");
+      document.getElementById("chapter-title").value = "";
+      document.getElementById("chapter-content").value = "";
+      openWorkDetail(work.id, true);
+      showToast("નવો ભાગ ઉમેરાયો!", "success");
+    }
+
+    // ==================== 5-TAP ADMIN PANEL FUNCTIONS ====================
+    function switchAdminTab(tab) {
+      ["magazine", "challenges", "authors", "ads"].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`admin-tab-${t}`).className = t === tab
+          ? "py-2.5 border-b-2 border-red-600 text-primary"
+          : "py-2.5 opacity-65";
+      });
+    }
+
+    function renderAdminPanel() {
+      // 1. Issues list in Admin
+      document.getElementById("admin-issues-list").innerHTML = state.issues.map(iss => `
+        <div class="p-2.5 rounded-xl border border-app flex items-center justify-between gap-2 text-xs">
+          <div class="truncate">
+            <span class="font-extrabold text-primary">${iss.issueNumber}:</span>
+            <span class="font-bold">${iss.title}</span>
+            <span class="opacity-65">(${iss.date})</span>
+          </div>
+          <button onclick="adminDeleteIssue('${iss.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/10 text-red-600 font-bold shrink-0">કાઢો</button>
+        </div>
+      `).join("");
+
+      // 2. Winner work select
+      document.getElementById("admin-winner-work-select").innerHTML = state.works.map(w =>
+        `<option value="${w.id}" ${w.id === state.winner.workId ? "selected" : ""}>${w.title} (${w.authorName})</option>`
+      ).join("");
+      document.getElementById("admin-winner-topic-input").value = state.winner.challengeTopic;
+
+      // 3. Authors Blue Tick
+      document.getElementById("admin-authors-list").innerHTML = state.authors.map(auth => `
+        <div class="p-3 rounded-xl border border-app flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm">${auth.name}</span>
+            ${auth.verified ? '<i class="fa-solid fa-circle-check text-sky-500 text-xs"></i>' : ''}
+          </div>
+          <button onclick="adminToggleAuthorVerify('${auth.id}')" class="px-3 py-1 rounded-lg text-xs font-bold ${auth.verified ? 'bg-sky-600 text-white' : 'border border-app'}">
+            ${auth.verified ? 'Blue Tick ON ✓' : 'મંજૂર કરો'}
+          </button>
+        </div>
+      `).join("");
+
+      // 4. Sponsor Ad
+      document.getElementById("admin-ad-active").checked = !!state.adBanner.isActive;
+      document.getElementById("admin-ad-title").value = state.adBanner.title || "";
+      document.getElementById("admin-ad-img").value = state.adBanner.imageUrl || "";
+      document.getElementById("admin-ad-link").value = state.adBanner.linkUrl || "";
+    }
+
+    function adminSaveMagazineIssue(e) {
+      e.preventDefault();
+      const issueNumber = document.getElementById("admin-iss-num").value.trim();
+      const date = document.getElementById("admin-iss-date").value.trim();
+      const title = document.getElementById("admin-iss-title").value.trim();
+      const cover = document.getElementById("admin-iss-cover").value.trim() || `https://placehold.co/300x420/C62828/FFFFFF?text=${encodeURIComponent(issueNumber)}`;
+      const pdfUrl = document.getElementById("admin-iss-pdf").value.trim();
+      const content = document.getElementById("admin-iss-content").value.trim();
+
+      const newIssue = {
+        id: "iss_" + Date.now(),
+        issueNumber,
+        title,
+        date,
+        cover,
+        pdfUrl,
+        editorial: content.slice(0, 180),
+        createdAt: Date.now(),
+        articles: [{
+          heading: title,
+          author: "સંપાદક મંડળ - વૈવિધ્ય",
+          body: content
+        }]
+      };
+
+      state.issues.unshift(newIssue);
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "issue",
+        title: `નવો મેગેઝિન અંક: ${issueNumber} - ${title}`,
+        body: "નવો અંક પ્રકાશિત થઈ ગયો છે, અત્યારે જ વાંચો!",
+        time: "હમણાં જ",
+        read: false
+      });
+
+      saveState();
+      renderAdminPanel();
+      renderHome();
+      renderMagazineList();
+      e.target.reset();
+      showToast(`${issueNumber} પ્રકાશિત થયો અને વાચકોને નોટિફિકેશન મોકલાઈ!`, "success");
+    }
+
+    function adminDeleteIssue(issueId) {
+      state.issues = state.issues.filter(i => i.id !== issueId);
+      if (window.deleteIssueFromFirestore) window.deleteIssueFromFirestore(issueId);
+      saveState();
+      renderAdminPanel();
+      renderHome();
+      renderMagazineList();
+      showToast("અંક દૂર કરવામાં આવ્યો.");
+    }
+
+    function adminCreateChallenge(e) {
+      e.preventDefault();
+      const topic = document.getElementById("admin-ch-topic").value.trim();
+      const limitDays = parseInt(document.getElementById("admin-ch-days").value, 10) || 7;
+      const prize = document.getElementById("admin-ch-prize").value.trim();
+
+      state.challenges.unshift({
+        id: "ch_" + Date.now(),
+        topic,
+        limitDays,
+        prize,
+        createdAt: new Date().toLocaleDateString("gu-IN")
+      });
+
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "challenge",
+        title: "નવી રિડીંગ/લેખન ચેલેન્જ!",
+        body: `વિષય: "${topic}" (${limitDays} દિવસમાં રચના લખો)`,
+        time: "હમણાં જ",
+        read: false
+      });
+
+      saveState();
+      document.getElementById("admin-ch-topic").value = "";
+      showToast("નવી Reading Challenge પબ્લિશ થઈ ગઈ!", "success");
+    }
+
+    function adminSetHomeWinner() {
+      const workId = document.getElementById("admin-winner-work-select").value;
+      const topic = document.getElementById("admin-winner-topic-input").value.trim() || "સર્જનાત્મક લેખન ચેલેન્જ";
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+
+      state.winner = {
+        authorName: work.authorName,
+        storyTitle: work.title,
+        challengeTopic: topic,
+        workId: work.id
+      };
+
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "winner",
+        title: "🏆 ચેલેન્જ વિજેતા જાહેર!",
+        body: `${work.authorName} ની રચના "${work.title}" વિજેતા બની છે!`,
+        time: "હમણાં જ",
+        read: false
+      });
+
+      saveState();
+      renderHome();
+      showToast("Winner નું નામ Home Page પર સેટ થઈ ગયું!", "success");
+    }
+
+    function adminToggleAuthorVerify(authorId) {
+      const auth = state.authors.find(a => a.id === authorId);
+      if (!auth) return;
+      auth.verified = !auth.verified;
+      saveState();
+      renderAdminPanel();
+      showToast(`${auth.name} માટે Blue Tick ${auth.verified ? 'ચાલુ' : 'બંધ'} કર્યું!`);
+    }
+
+    function adminSaveAdSettings() {
+      state.adBanner = {
+        isActive: document.getElementById("admin-ad-active").checked,
+        title: document.getElementById("admin-ad-title").value.trim(),
+        imageUrl: document.getElementById("admin-ad-img").value.trim(),
+        linkUrl: document.getElementById("admin-ad-link").value.trim()
+      };
+      saveState();
+      renderHome();
+      showToast("જાહેરાત બેનર સેવ થઈ ગયું!", "success");
+    }
+
+    function adminSendCustomNotification() {
+      const title = document.getElementById("admin-custom-notif-title").value.trim();
+      const body = document.getElementById("admin-custom-notif-body").value.trim();
+      if (!title) return;
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        type: "announcement",
+        title,
+        body: body || "વૈવિધ્ય મેગેઝિન તરફથી નવી સૂચના.",
+        time: "હમણાં જ",
+        read: false
+      });
+      saveState();
+      document.getElementById("admin-custom-notif-title").value = "";
+      document.getElementById("admin-custom-notif-body").value = "";
+      showToast("બધા વાચકોને નોટિફિકેશન મોકલાઈ ગઈ!", "success");
+    }
+
+    // ==================== NOTIFICATIONS & SHARE ====================
+    function openNotificationModal() {
+      const list = document.getElementById("notifications-list");
+      list.innerHTML = state.notifications.length ? state.notifications.map(n => `
+        <div class="p-3 rounded-xl border border-app ${n.read ? 'opacity-70' : 'bg-primary-soft'} space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold">${n.title}</span>
+            <span class="text-[10px] opacity-65">${n.time}</span>
+          </div>
+          <p class="text-xs opacity-85">${n.body}</p>
+        </div>
+      `).join("") : `<p class="text-xs text-center opacity-60 py-6">કોઈ નવી સૂચના નથી.</p>`;
+      openModal("modal-notifications");
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => n.read = true);
+      saveState();
+      openNotificationModal();
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("લિંક કોપી થઈ ગઈ છે!");
+    }
+
+    function shareWork(platform) {
+      const work = state.works.find(w => w.id === activeWorkId);
+      const url = window.location.href;
+      const text = `વૈવિધ્ય મેગેઝિન પર વાંચો "${work ? work.title : 'વૈવિધ્ય'}" - ${url}`;
+      if (platform === "whatsapp") {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      } else {
+        copyTextFallback(text);
+      }
+    }
+
+    function shareAppLink() {
+      copyTextFallback("વૈવિધ્ય - ડિજિટલ ગુજરાતી મેગેઝિન અને સાહિત્ય વાંચો: " + window.location.href);
+    }
+
+    function openStreakModal() {
+      document.getElementById("modal-coin-balance").textContent = state.currentUser.coins;
+      document.getElementById("modal-streak-count").textContent = state.currentUser.readingStreak;
+      openModal("modal-streak");
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById("header-coin-count").textContent = state.currentUser.coins;
+      document.getElementById("home-streak-days").textContent = state.currentUser.readingStreak;
+      const unread = state.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById("notif-badge");
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (state.theme && state.theme !== "default") {
+        document.body.classList.add(state.theme);
+      }
+      updateHeaderBadges();
+      renderHome();
+      await mergeCloudData();
+    });
+  </script>
+</body>
+</html>
+```
